@@ -3,6 +3,7 @@ on:
   push:
     branches:
     - main
+  pull_request:
 env:
   AZURE_WEBAPP_NAME: BlazorChibiCSharp
   AZURE_WEBAPP_PACKAGE_PATH: BlazorChibiCSharp\published
@@ -23,7 +24,7 @@ jobs:
     - name: Build
       run: dotnet build "${{ env.WORKING_DIRECTORY }}" --configuration ${{ env.CONFIGURATION }} --no-restore
     - name: Test
-      run: dotnet test "${{ env.WORKING_DIRECTORY }}" --no-build
+      run: dotnet test ChibiCSharpTestProject
     - name: Publish
       run: dotnet publish "${{ env.WORKING_DIRECTORY }}" --configuration ${{ env.CONFIGURATION }} --no-build --output "${{ env.AZURE_WEBAPP_PACKAGE_PATH }}"
     - name: Publish Artifacts
@@ -34,6 +35,7 @@ jobs:
   deploy:
     runs-on: windows-latest
     needs: build
+    if: github.event_name == 'push'
     steps:
     - name: Download artifact from build job
       uses: actions/download-artifact@v4
