@@ -68,4 +68,16 @@ public sealed class ChibiCSharpTest
         Assert.AreEqual("1", Run("int main() { return Sub(4, 3); } int Sub(int x, int y) { return x - y; }"));
         Assert.AreEqual("55", Run("int main() { return Fibonacci(9); } int Fibonacci(int x) { if (x<=1) return 1; return Fibonacci(x-1) + Fibonacci(x-2); }"));
     }
+
+    [TestMethod]
+    public void 終わらないプログラムは止める()
+        => Assert.AreEqual("5秒で終わらなかったので止めました", Run("int main(){ while(1) 1; return 0; }"));
+
+    [TestMethod]
+    public void コンパイルできないコードは実行しない()
+        => Assert.AreEqual("実行できないコードです", Run("int main(){ return 0"));
+
+    [TestMethod]
+    public void 同時に実行しても混ざらない()
+        => Parallel.For(0, 8, i => Assert.AreEqual($"{i}", Run($"int main(){{ return {i}; }}")));
 }

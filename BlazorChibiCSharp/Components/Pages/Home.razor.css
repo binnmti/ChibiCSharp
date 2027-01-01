@@ -1,4 +1,95 @@
-﻿textarea {
+h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+button {
+    padding: 6px 14px;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    background: #131823;
+    border: 1px solid #232b3b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover, .selected {
+    color: #5ee6a8;
+    border-color: #5ee6a8;
+}
+
+.samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 16px;
+}
+
+.panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    min-width: 0;
+    color: #98a2b3;
+    font-size: 14px;
+}
+
+textarea {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: 340px;
+    padding: 16px;
+    color: #e6e9ef;
+    font: 14px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: #131823;
+    border: 1px solid #232b3b;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.run {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0 40px;
+}
+
+.run button {
+    padding: 8px 24px;
+    color: #0b0e14;
+    font-size: 16px;
+    font-weight: 700;
+    background: #5ee6a8;
+}
+
+.run button:disabled {
+    opacity: .5;
+}
+
+output {
+    font-size: 20px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 640px) {
+    .panes {
+        grid-template-columns: 1fr;
+    }
+
+    textarea {
+        height: 240px;
+    }
 }
