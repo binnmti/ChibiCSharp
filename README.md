@@ -1,4 +1,6 @@
 # ChibiCSharp(ChibiC#)
+**続きは [binnmti.net の chibicsharp](https://github.com/binnmti/binnmti.net/tree/main/chibicsharp) にあります。** このリポジトリは更新しません。
+
 ChibiCSharpは、[chibicc](https://github.com/rui314/chibicc)をベースにしたC#コンパイラのリポジトリです。
 
 # csproj
@@ -7,7 +9,7 @@ ChibiCSharpは、[chibicc](https://github.com/rui314/chibicc)をベースにし�
 |ChibiCSharp|C#コンパイラのコア部分|
 |ChibiCSharpTestProject|C#コンパイラのコア部分のテストプロジェクト|
 |CommandLineChibiCSharp|コマンドライン版C#コンパイラ|
-|BlazorChibiCSharp|[Blazor版C#コンパイラ](https://blazorchibicsharp.azurewebsites.net/)|
+|BlazorChibiCSharp|[Blazor版C#コンパイラ](https://chibicsharp.binnmti.net)|
 
 # きっかけ
 - [低レイヤを知りたい人のためのCコンパイラ作成入門](https://www.sigbus.info/compilerbook)を読んで勉強していた
